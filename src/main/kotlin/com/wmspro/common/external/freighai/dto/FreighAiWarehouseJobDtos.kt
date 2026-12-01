@@ -101,6 +101,16 @@ data class ReplaceFreighAiWarehouseSnapshotRequest(
 
 data class CancelFreighAiWarehouseJobRequest(val expectedVersion: Long, val reason: String)
 
+/**
+ * The lines a Sales Invoice bills after a person edited it in the WMS. They replace the Warehouse Job's planned
+ * selling lines, so the job plans what the customer is actually charged.
+ */
+data class AlignFreighAiWarehouseSellingPlanRequest(
+    val salesInvoiceId: String,
+    val reason: String,
+    val sellingLines: List<WarehouseJobSellingLine>
+)
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class FreighAiWarehouseJobResponse(
     val jobId: String,

@@ -3,6 +3,7 @@ package com.wmspro.common.external.freighai.client
 import com.fasterxml.jackson.core.type.TypeReference
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.JsonNode
+import com.wmspro.common.external.freighai.dto.AlignFreighAiWarehouseSellingPlanRequest
 import com.wmspro.common.external.freighai.dto.ApiEnvelope
 import com.wmspro.common.external.freighai.dto.CreateFreighAiWarehouseJobRequest
 import com.wmspro.common.external.freighai.dto.CreateFreighAiWarehouseJobResult
@@ -101,6 +102,18 @@ class FreighAiWarehouseJobClient(
     fun appendSupplierExpense(jobId: String, request: Map<String, Any?>, expenseId: String, authToken: String): WarehouseJobMutationResult = mutate(
         url = "$baseUrl/api/v1/warehouse-jobs/$jobId/supplier-expenses",
         method = HttpMethod.POST, body = request, idempotencyKey = "supplier-expense-$expenseId",
+        authToken = authToken, createResponse = false
+    )
+
+    /** Replaces the planned selling lines with an edited Sales Invoice's lines. Repeating it is harmless. */
+    fun alignSellingPlan(
+        jobId: String,
+        request: AlignFreighAiWarehouseSellingPlanRequest,
+        idempotencyKey: String,
+        authToken: String
+    ): WarehouseJobMutationResult = mutate(
+        url = "$baseUrl/api/v1/warehouse-jobs/$jobId/selling-plan",
+        method = HttpMethod.PUT, body = request, idempotencyKey = idempotencyKey,
         authToken = authToken, createResponse = false
     )
 
